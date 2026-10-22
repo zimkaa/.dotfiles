@@ -295,6 +295,22 @@ EOF
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
+###### Mac
+
+```shell
+https://github.com/jtroo/kanata/blob/main/docs/setup-macos.md
+```
+
+```shell
+sudo /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager forceActivatea
+```
+
+3 строки аутпута с 3 процессами
+
+```shell
+sudo launchctl list | grep org.pqrs
+```
+
 ##### devpod
 
 ```sh

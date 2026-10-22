@@ -30,6 +30,7 @@ in {
     # pkgs.nix
     mkalias
     pkgs.kanata
+    karabiner-dk
 
     # --- ДОБАВЛЯЕМ RUST ---
     rustc
@@ -54,10 +55,9 @@ in {
         <string>com.kanata.keyremap</string>
         <key>ProgramArguments</key>
         <array>
-            <string>${pkgs.kanata}/bin/kanata</string>
+            <string>/run/current-system/sw/bin/kanata</string>
             <string>--cfg</string>
             <string>/Users/${username}/.config/kanata/kanata.kbd</string>
-            <string>--nativetool-allowed</string>
         </array>
         <key>RunAtLoad</key>
         <true/>
@@ -83,7 +83,10 @@ in {
     ln -sfn /etc/LaunchDaemons/com.kanata.keyremap.plist /Library/LaunchDaemons/com.kanata.keyremap.plist
 
     # 2. Регистрируем службу (bootstrap) в системе
-    launchctl bootstrap system /Library/LaunchDaemons/com.kanata.keyremap.plist 2>/dev/null || true
+    # launchctl bootstrap system /Library/LaunchDaemons/com.kanata.keyremap.plist 2>/dev/null || true
+
+    launchctl bootout system/com.kanata.keyremap 2>/dev/null || true
+    launchctl bootstrap system /Library/LaunchDaemons/com.kanata.keyremap.plist
 
     # 3. Принудительно запускаем или перезапускаем службу
     launchctl kickstart -kp system/com.kanata.keyremap
@@ -112,7 +115,7 @@ in {
       "asitop"
       "llmfit"
       "mas"
-      "ollama"  # service
+      # "ollama"  # service
       "openssl@3"
       "pkgconf"  # new name
       "protobuf"
