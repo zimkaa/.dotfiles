@@ -120,13 +120,14 @@ in {
       "pkgconf"  # new name
       "protobuf"
       "syncthing"  # service
+      "ffmpeg"
     ];
     casks = casks;
     masApps = {
       "hand mirror" = 1502839586;
       "outline-secure-internet-access" = 1356178125;
       "Telegram Lite" = 946399090;
-      "Slack for Desktop" = 803453959;
+      # "Slack for Desktop" = 803453959;
       "v2raytun" = 6476628951;
     };
   };
