@@ -30,7 +30,6 @@ in {
 
     imports = [
       ./../../home/${username}.nix
-      inputs.hunk.homeManagerModules.default
     ];
 
     programs.home-manager.enable = true;

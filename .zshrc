@@ -265,6 +265,7 @@ gpgread() {
 
 
 # alias telegram='Telegram'
+alias docker='podman'
 alias t='task'
 alias n='nvim'
 alias c='clear'  # Use ctrl + l
@@ -391,3 +392,6 @@ if [[ -n $CLAUDECODE ]]; then
     unalias ls la las cat rm diff 2>/dev/null
 fi
 
+
+# nldung self-update: UPDATE_RSYNC_TARGET and friends
+[ -f "/home/anton/.config/nldung/updates.env" ] && { set -a; . "/home/anton/.config/nldung/updates.env"; set +a; }
