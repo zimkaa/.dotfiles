@@ -19,9 +19,7 @@ in {
 
     targets.genericLinux.gpu.enable = true;
 
-    home.packages =[
-      pkgs.nvtopPackages.full
-    ] ++ map (name:
+    home.packages = map (name:
       if builtins.elem name stableList then
         stable-pkgs.${name}
       else
