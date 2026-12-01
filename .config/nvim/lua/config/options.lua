@@ -29,7 +29,7 @@ vim.opt.listchars = {
 vim.g.root_spec = {
   { ".git", "pyproject.toml", "flake.nix", "Makefile" },
   "lsp",
-  "cwd"
+  "cwd",
 }
 
 -- NOTE: for fast work
@@ -42,3 +42,8 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 vim.g.snacks_animate = false -- выключает все анимации snacks, включая плавный скролл
+
+if vim.env.DISPLAY == nil and vim.env.WAYLAND_DISPLAY == nil and vim.fn.has("mac") == 0 then
+  vim.g.clipboard = "osc52" -- встроенный провайдер, можно задать строкой
+end
+vim.opt.clipboard = "unnamedplus"
