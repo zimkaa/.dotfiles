@@ -42,7 +42,6 @@
   "podman"  # docker replacement
   "pyenv"
   "ripgrep"
-  "sandbox-runtime"  # Lightweight sandboxing tool for enforcing filesystem and network restrictions
   "sshs"
   "syncthing"
   "tack"  # Full-featured pinning system for nix inputs
