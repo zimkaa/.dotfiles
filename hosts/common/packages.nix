@@ -17,6 +17,7 @@
   "eza"
   "fabric-ai"  # AI instrument
   "fd"
+  "forgejo-cli"  # self hosted git
   "fzf"
   "ggh"
   # # "ghostty"  # not open trouble with building
