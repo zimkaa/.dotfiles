@@ -1,6 +1,8 @@
 # # поиск причины мендленной работы
 # zmodload zsh/zprof
 
+setopt interactivecomments
+
 # Shell integrations
 # if [[ $(uname -m) == "arm64" ]]; then  # Other way to check macos
 if [[ -f "/opt/homebrew/bin/brew" ]]; then
@@ -216,9 +218,12 @@ gcld() {
   # Берем имя репозитория из URL (удаляем .git и всё до последнего слэша)
   local repo_url=$1
   local repo_name=$(basename "$repo_url" .git)
-
   # Клонируем в структуру имя/имя
-  git clone "$repo_url" "$repo_name/$repo_name"
+  git clone "$repo_url" "$repo_name/$repo_name" || return
+  # устанавливаем помошника и сеттиги (внутри изолированной среды изменен HOME потому конфиги надо передать)
+  (cd "$repo_name" && agent-new . && agent-setup claude) || return
+  mkdir -p ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk
+  cp ~/.config/worktrunk/config.toml ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk/ 2>/dev/null
   cd "$repo_name/$repo_name"
 }
 
