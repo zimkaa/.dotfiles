@@ -1,9 +1,10 @@
 [
-    "discord"
-    "firefox"
-    "insomnia"
-    "kitty"
-    "libreoffice"
-    "obsidian"
-    "thunderbird"
+  "discord"
+  "firefox"
+  "insomnia"
+  "kitty"
+  "ladybird"
+  "libreoffice"
+  "obsidian"
+  "thunderbird"
 ]
