@@ -221,7 +221,7 @@ gcld() {
   # Клонируем в структуру имя/имя
   git clone "$repo_url" "$repo_name/$repo_name" || return
   # устанавливаем помошника и сеттиги (внутри изолированной среды изменен HOME потому конфиги надо передать)
-  (cd "$repo_name" && agent-new . && agent-setup claude) || return
+  (cd "$repo_name" && agent-new .) || return   # окружение — в репозитории, в корне однострочный shell.nix
   mkdir -p ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk
   cp ~/.config/worktrunk/config.toml ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk/ 2>/dev/null
   cd "$repo_name/$repo_name"
@@ -291,7 +291,6 @@ alias amendnv='git commit --amend --no-verify'
 alias ws='wt switch'
 alias wl='wt list'
 
-alias di='t deb-install -- $(fd -g "*.deb" | fzf)'  # install debian package
 alias sr='source ~/.zshrc'  # source reload
 alias ve='. ./.venv/bin/activate'  # short cut for venv activate
 alias ls="eza --icons=always"
@@ -300,11 +299,6 @@ alias las="ls -lAhg --sort oldest"
 alias cr="cargo run --release"
 alias ct='cargo test'
 alias ctc="cargo test && cargo clippy --all-targets --fix --allow-dirty && cargo fmt"
-if command -v bat >/dev/null 2>&1; then
-    alias cat='bat'
-elif command -v batcat >/dev/null 2>&1; then
-    alias cat='batcat'
-fi
 alias lg='lazygit'
 command -v lazydocker >/dev/null 2>&1 && alias ld="lazydocker"
 alias rm='rm -i'
