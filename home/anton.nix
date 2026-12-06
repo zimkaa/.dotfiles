@@ -90,15 +90,18 @@
 
   programs.bash.enable = true;
 
-  # programs.zsh = {
-  #   enable = true;
-  #   enableCompletion = true;
-  #   autosuggestion.enable = true;
-  #   #initExtra = (builtins.readFile ../mac-dot-zshrc);
-  # };
+  programs.zsh = {
+    enable = true;
+    # enableCompletion = true;
+    # autosuggestion.enable = true;
+    initContent = builtins.readFile ../.zshrc;
+    envExtra = ''
+      export PATH="$HOME/.nix-profile/bin:$PATH"
+    '';
+  };
 
   home.file = {
-    ".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.zshrc";
+    # ".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.zshrc";
     ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.vimrc";
     ".config/cspell" = {
       source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.config/cspell";
