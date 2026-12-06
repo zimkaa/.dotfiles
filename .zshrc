@@ -323,23 +323,23 @@ export NVM_DIR="$HOME/.nvm"
 
 # autoconfig fzf
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-# export FZF_DEFAULT_OPTS="--bind 'ctrl-j:accept'"
 
-## ssh agent
-if [[ ! -S $SSH_AUTH_SOCK ]] || { SSH_AUTH_SOCK=$SSH_AUTH_SOCK ssh-add -l &>/dev/null; (( $? == 2 )) }; then
-  for s in /tmp/auth-agent*/listener.sock(N=om); do
-    SSH_AUTH_SOCK=$s ssh-add -l &>/dev/null
-    if (( $? == 2 )); then
-      rm -f $s; rmdir ${s:h} 2>/dev/null      # мёртвый — убираем
-    else
-      export SSH_AUTH_SOCK=$s; break           # живой — используем
+_ssh_ensure_keys() {
+  [[ -n "$SSH_AUTH_SOCK" ]] || return 0
+  local loaded
+  loaded="$(ssh-add -l 2>/dev/null)" || loaded=""
+
+  local key fp
+  for key in "$HOME/.ssh/id_ed25519" "$HOME/.ssh/id_ed25519_git"; do
+    [[ -f "$key" ]] || continue
+    fp="$(ssh-keygen -lf "$key" 2>/dev/null | awk '{print $2}')"
+    [[ -n "$fp" ]] || continue
+    if ! grep -Fq "$fp" <<< "$loaded"; then
+      ssh-add "$key"
     fi
   done
-fi
-
-if ssh-add -l | grep -q "The agent has no identities"; then
-  ssh-add ~/.ssh/id_ed25519
-fi
+}
+_ssh_ensure_keys
 
 [[ -f $HOME/.ssh/authorized_keys ]] && cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys_static && \
 chmod 0600 ~/.ssh/authorized_keys_static

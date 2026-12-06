@@ -101,7 +101,6 @@
   };
 
   home.file = {
-    # ".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.zshrc";
     ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.vimrc";
     ".config/cspell" = {
       source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/.dotfiles/.config/cspell";
