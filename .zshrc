@@ -325,6 +325,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 _ssh_ensure_keys() {
+  [[ -z "$SSH_CONNECTION" && -z "$SSH_TTY" ]] || return 0
   [[ -n "$SSH_AUTH_SOCK" ]] || return 0
   local loaded
   loaded="$(ssh-add -l 2>/dev/null)" || loaded=""
