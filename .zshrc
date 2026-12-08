@@ -221,9 +221,11 @@ gcld() {
   # Клонируем в структуру имя/имя
   git clone "$repo_url" "$repo_name/$repo_name" || return
   # устанавливаем помошника и сеттиги (внутри изолированной среды изменен HOME потому конфиги надо передать)
-  (cd "$repo_name" && agent-new .) || return   # окружение — в репозитории, в корне однострочный shell.nix
-  mkdir -p ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk
-  cp ~/.config/worktrunk/config.toml ~/.agent-homes/Projects__"$repo_name"/.config/worktrunk/ 2>/dev/null
+  {
+    (cd "$repo_name" && agent-new .) &&
+    mkdir -p "$HOME/.agent-homes/Projects__${repo_name}/.config/worktrunk" &&
+    cp "$HOME/.config/worktrunk/config.toml" "$HOME/.agent-homes/Projects__${repo_name}/.config/worktrunk/" 2>/dev/null
+  } || true
   cd "$repo_name/$repo_name"
 }
 
