@@ -7,7 +7,7 @@ let
 
     stable-pkgs = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
     stableList = [
-        "dotenvx"
+      "dotenvx"
     ];
 in {
     home.stateVersion = stateVersion;
