@@ -3,7 +3,7 @@
   "firefox"
   "insomnia"
   "kitty"
-  "ladybird"
+  # "ladybird"
   "libreoffice"
   "obsidian"
   "thunderbird"
