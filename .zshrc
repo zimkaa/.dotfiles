@@ -233,11 +233,12 @@ hms() {
   log=$(mktemp)
   echo "→ Конфигурация: $target"
 
-  home-manager switch -b backup --flake ~/.dotfiles#$target 2>&1 | tee "$log"
-  rc=${pipestatus[1]}
+  # script даёт псевдотерминал: через пайп nix отключает прогресс скачивания
+  script -qec "home-manager switch -b backup --flake $HOME/.dotfiles#$target" "$log"
+  rc=$?
 
   if (( rc == 0 )); then
-    cmd=$(grep -oE '/nix/store/[a-z0-9]+-non-nixos-gpu/bin/non-nixos-gpu-setup' "$log" | tail -1)
+    cmd=$(grep -aoE '/nix/store/[a-z0-9]+-non-nixos-gpu/bin/non-nixos-gpu-setup' "$log" | tail -1)
     if [[ -n $cmd ]]; then
       echo "\n→ Обновляю GPU-драйверы: sudo $cmd"
       sudo "$cmd"
