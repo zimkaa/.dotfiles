@@ -305,6 +305,15 @@ gpgread() {
   setsid -f sh -c 'sleep 30; printf " " | wl-copy; sleep 1; noctalia msg clipboard-clear' >/dev/null 2>&1
 }
 
+# nix flake update: только входы, нужные этой ОС
+nfu() {
+  local -a in=(nixpkgs home-manager)
+  case $OSTYPE in
+    linux*)  in+=(nixpkgs-stable) ;;
+    darwin*) in+=(nix-darwin nix-homebrew homebrew-core homebrew-cask homebrew-bundle) ;;
+  esac
+  nix flake update $in --flake ~/.dotfiles
+}
 
 # alias telegram='Telegram'
 alias docker='podman'
