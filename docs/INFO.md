@@ -8,10 +8,11 @@ rsync -avzP /home/what cachyos:/home/where
 
 ## `cachyos`
 
-### Init scritp
+### Initial script
 
 ```sh
-sudo pacman -S --noconfirm keepassxc restic zed telegram-desktop ttf-fira-code ttf-firacode-nerd ghostty zsh cachyos-zsh-config opencode-desktop
+sudo pacman -S --noconfirm keepassxc restic zed telegram-desktop ttf-fira-code ttf-firacode-nerd ghostty zsh \
+cachyos-zsh-config opencode-desktop discord
 sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg qt6-imageformats
 sudo sh -c 'grep -q "^en_GB.UTF-8 UTF-8" /etc/locale.gen || echo "en_GB.UTF-8 UTF-8" >> /etc/locale.gen; \
 locale-gen && sed -i "s/^LC_TIME=.*/LC_TIME=en_GB.UTF-8/" /etc/locale.conf'
@@ -108,6 +109,12 @@ sudo pacman -S restic
 
 ```sh
 sudo pacman -S keepassxc
+```
+
+### `discord`
+
+```sh
+sudo pacman -S discord
 ```
 
 ### `opencode`

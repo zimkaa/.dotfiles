@@ -1,5 +1,4 @@
 [
-  "discord"
   "firefox"
   "insomnia"
   "kitty"
