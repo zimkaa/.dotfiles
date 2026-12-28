@@ -1,5 +1,4 @@
 [
-  "anomaly-hex"
   "discord"
   "firefox"
   "insomnia"
