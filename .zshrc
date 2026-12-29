@@ -220,6 +220,34 @@ zstyle ":fzf-tab:complete:cd:*" fzf-preview "eza --icons=always -1 --color=alway
 zstyle ":fzf-tab:complete:code:*" fzf-preview "eza --icons=always -1 --color=always $realpath"
 zstyle ":fzf-tab:complete:__zoxide_z:*" fzf-preview "eza --icons=always -1 --color=always $realpath"
 
+# herdr-switch [auto|lan|wan]
+herdr-switch() {
+  emulate -L zsh
+  local mode=${1:-auto} lan wan new old id
+  [[ $mode == (auto|lan|wan) ]] || { print -u2 "usage: herdr-switch [auto|lan|wan]"; return 2 }
+
+  # локальное_имя доменное_имя
+  for lan wan in mac mac-ssh  hp hp-ssh  hp-xvm hp-ssh-xvm; do
+    if   [[ $mode != wan ]] && _herdr_up $lan; then new=$lan old=$wan
+    elif [[ $mode != lan ]] && _herdr_up $wan; then new=$wan old=$lan
+    else print "$lan: недоступна, оставляю как есть"; continue
+    fi
+
+    if [[ -z $(_herdr_ids $new) ]]; then
+      herdr machine add $new --label $new --remote-session default ||
+        { print -u2 "$new: не добавилась, $old не удаляю"; continue }
+    fi
+
+    for id in $(_herdr_ids $old); do herdr machine remove $id; done
+    print "$lan: используется $new"
+  done
+
+  herdr machine list
+}
+
+_herdr_up()  { ssh -n -o BatchMode=yes -o ConnectTimeout=3 $1 true &>/dev/null }
+_herdr_ids() { herdr machine list | awk -v t=$1 '$3 == t { print $1 }' }
+
 # home-manager switch
 hms() {
   local log rc cmd target
