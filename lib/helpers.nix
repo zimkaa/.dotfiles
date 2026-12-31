@@ -66,6 +66,8 @@
 
       modules = [
         ./../hosts/common/home-manager-packages.nix
+        # Готовая база для nix-index, чтобы не строить её локально
+        inputs.nix-index-database.homeModules.default
       ];
     };
 }
