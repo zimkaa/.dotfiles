@@ -345,12 +345,22 @@ gpgread() {
 
 # nix flake update: только входы, нужные этой ОС
 nfu() {
-  local -a in=(nixpkgs home-manager)
+  local -a in=(nixpkgs home-manager) fresh
+  local stamp=${XDG_STATE_HOME:-$HOME/.local/state}/nfu/nix-index-database
   case $OSTYPE in
-    linux*)  in+=(nixpkgs-stable) ;;
+    linux*)
+      in+=(nixpkgs-stable)
+      # База nix-index выходит раз в неделю: обновляем не чаще раза в 7 дней
+      fresh=($stamp(Nmd-7))
+      (( $#fresh )) || in+=(nix-index-database)
+      ;;
     darwin*) in+=(nix-darwin nix-homebrew homebrew-core homebrew-cask homebrew-bundle) ;;
   esac
-  nix flake update $in --flake ~/.dotfiles
+  nix flake update $in --flake ~/.dotfiles || return
+  # Отметку ставим только после успешного обновления
+  if (( $in[(Ie)nix-index-database] )); then
+    mkdir -p ${stamp:h} && touch $stamp
+  fi
 }
 
 # alias telegram='Telegram'
