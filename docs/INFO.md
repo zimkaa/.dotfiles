@@ -83,6 +83,12 @@ LC_TIME=en_GB.UTF-8
 sudo pacman -S paru
 ```
 
+### local VM `quickemu`
+
+```sh
+paru -S quickemu
+```
+
 ### Local text-to-speach and speach-to-text
 
 ```sh
