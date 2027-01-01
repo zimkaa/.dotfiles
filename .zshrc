@@ -247,7 +247,7 @@ up() {
     fi
 
     if (( use_pacman )); then
-        sudo pacman -Syu || return
+        paru || return
     fi
 
     if (( use_nfu )); then

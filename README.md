@@ -52,9 +52,15 @@ source ~/.zshrc
 
 ```sh
 sudo cachyos-rate-mirrors && \
-sudo pacman -Syu && \
+paru && \
 rm -rf ~/.cache/oh-my-posh && \
 source ~/.zshrc || sr
+```
+
+OR
+
+```sh
+up
 ```
 
 ```sh

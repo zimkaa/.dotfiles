@@ -80,6 +80,12 @@ systemctl --user restart voxtype
 systemctl --user disable --now voxtype
 ```
 
+OR
+
+```sh
+paru -S voxtype-bin
+```
+
 Activate/deactivate
 
 MOD+G (super+g)
