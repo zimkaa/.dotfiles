@@ -287,6 +287,7 @@ input {
 
         options "grp:alt_shift_toggle"
         }
+        track-layout "window" // In each window, they use their own layout
         numlock // Enable numlock on startup
     }
 
