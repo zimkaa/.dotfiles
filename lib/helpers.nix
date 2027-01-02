@@ -21,6 +21,15 @@
               nodejs = prev.nodejs_22;
               nodejs-slim = prev.nodejs-slim_22;
             })
+            # FIXME: временно, исправляет сборку gfxstream на macOS
+            (final: prev: {
+              gfxstream = prev.gfxstream.overrideAttrs (old: {
+                postPatch = (old.postPatch or "") + ''
+                  substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
+                    --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
+                '';
+              });
+            })
           ];
         }
         inputs.home-manager.darwinModules.home-manager {
